@@ -5,6 +5,7 @@ Checksums were verified against the official binary release and core archive.
 """
 import argparse
 import hashlib
+import json
 import os
 import platform
 import shutil
@@ -16,13 +17,13 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "0.10.21+06da1ed44"
+VERSION = "1.0.0-rc1+3c0520448"
 BASE = "https://cli.moonbitlang.com"
 ARCHIVES = {
-    "Windows": ("moonbit-windows-x86_64.zip", "941b6596813861350d43e2fc92b4444f562f2b5589b07c1b82e5c62f07f47239"),
-    "Linux": ("moonbit-linux-x86_64.tar.gz", "32f74e33538911313acba366d4a06e7678296aa7737945f678ff1fbc7f9f7f82"),
+    "Windows": ("moonbit-windows-x86_64.zip", "6f2d0b32a2327decbcee14b39bd037c831ab055b6faf5bb9d1afe5db28fda0ab"),
+    "Linux": ("moonbit-linux-x86_64.tar.gz", "113527a9037fe12e463e6ac1e7698116bf703730243096328e4ac7e2774307c0"),
 }
-CORE_SHA256 = "9dee22c988998e41c6b39dfeacca3f354d6ac9da2159afd9f9d9853bcad1cc36"
+CORE_SHA256 = "77e1b9c73a9aba7bfa7a5c06687ba7ab2335305c8328e168bdc25d9f6237a08c"
 
 
 def download(url, target, expected):
@@ -81,6 +82,11 @@ def main():
     environment = dict(os.environ, MOON_HOME=str(destination))
     environment["PATH"] = str(destination / "bin") + os.pathsep + environment["PATH"]
     executable = destination / "bin" / ("moon.exe" if os.name == "nt" else "moon")
+    report = json.loads(subprocess.check_output([str(executable), "version", "--all", "--json"],
+                                                cwd=destination, env=environment))
+    compiler = next(item["version"].split()[0] for item in report["items"] if item["name"] == "moonc")
+    if compiler != "v" + VERSION:
+        raise SystemExit(f"Expected moonc v{VERSION}, got {compiler}")
     subprocess.run([str(executable), "bundle", "--all"], cwd=destination / "lib" / "core", env=environment, check=True)
     subprocess.run([str(executable), "version", "--all"], env=environment, check=True)
     print("Set MOON_HOME to", destination, "and add its bin directory to PATH.")

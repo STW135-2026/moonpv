@@ -1,8 +1,17 @@
 # 验证记录
 
-本记录对应 0.3.0。测试数据为合成值，未接入真实光伏设备。完整命令见 README，自动检查见 [GitHub Actions](https://github.com/STW135-2026/moonpv/actions/workflows/ci.yml)。
+本记录对应 0.3.1。测试数据为合成值，未接入真实光伏设备。完整命令见 README，自动检查见 [GitHub Actions](https://github.com/STW135-2026/moonpv/actions/workflows/ci.yml)。
 
-## 本机复核
+## 十一月验收版本 0.3.1
+
+CI 在 Windows 和 Linux 上安装固定的 `moonc v1.0.0-rc1+3c0520448`，报告的编译器版本必须与安装器配置一致。项目使用 `moonbitlang/async@0.22.11`。源码、CLI 和可运行库示例均使用 MoonBit。Python 用于模拟设备、集成测试和打包。
+
+- [工作流](../.github/workflows/ci.yml)执行格式和接口检查、严格编译检查、21 项 MoonBit 测试、release 构建、16 组模拟设备集成测试、2 组参考客户端对照及解包验证。
+- [最小示例](../examples/sunspec_inverter/main.mbt)与[离线验收步骤](MVP.zh-CN.md)可在没有设备时复现。测试数据为合成值，实机验证尚待完成。
+- 从仓库根目录运行 `python tools/check_module.py` 可验证本地源码包；`python tools/check_module.py --registry` 则在独立项目中验证从 Mooncakes 获取的模块。
+- [项目许可证](../LICENSE)为 Apache-2.0。SunSpec 官方模型的[来源与授权](../tests/fixtures/sunspec/README.md)随源码包提供，原生程序的第三方许可随预编译包提供。
+
+## 0.2.0 本机复核
 
 2026-11-17，Windows x86_64、MSVC、`moon 0.1.20261117`、`moonc v0.10.21+06da1ed44`、`moonbitlang/async@0.22.9`、Python 3.14。检查、测试和 release 构建均通过；项目 MoonBit 检查启用 `--deny-warn`。
 

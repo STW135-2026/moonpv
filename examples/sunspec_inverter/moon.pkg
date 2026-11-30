@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/async",
   "STW135-2026/moonpv",
   "moonbitlang/core/env",
   "moonbitlang/core/string",

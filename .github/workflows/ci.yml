@@ -49,6 +49,8 @@ jobs:
           python tools/test_reference.py
       - name: Run the documented offline demo
         run: python tools/demo.py --no-build
+      - name: Exercise the Mooncakes source package from a consumer
+        run: python tools/check_module.py
       - name: Build and verify the standalone distribution
         shell: bash
         run: |

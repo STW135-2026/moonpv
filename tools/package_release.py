@@ -70,7 +70,7 @@ def main():
             "MoonPV: https://github.com/STW135-2026/moonpv (Apache-2.0; see LICENSE).\n"
             "Includes MoonBit core/runtime and moonbitlang/async by International Digital Economy Academy.\n"
             "Core/runtime: https://github.com/moonbitlang/core (Apache-2.0; licenses/core-LICENSE and core-NOTICE).\n"
-            "Async 0.22.9: https://github.com/moonbitlang/async (Apache-2.0; licenses/async-LICENSE).\n"
+            "Async 0.22.11: https://github.com/moonbitlang/async (Apache-2.0; licenses/async-LICENSE).\n"
             "Native runtime dependencies: simdutf (MIT; licenses/simdutf-LICENSE-MIT), "
             "libbacktrace (BSD; licenses/backtrace-LICENSE).\n"
             "SunSpec Alliance model definitions: see tests/fixtures/sunspec/README.md and LICENSE.\n",

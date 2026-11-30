@@ -4,7 +4,7 @@ MoonPV 已完成从连接 SunSpec 设备、发现模型、读取数据到输出�
 
 ## 下载后运行
 
-从 [v0.3.0 发布页](https://github.com/STW135-2026/moonpv/releases/tag/v0.3.0)下载对应系统的完整压缩包并解压。Windows 为 x86_64，Linux 版在 Ubuntu 24.04 x86_64 验证。模拟演示需要 Python 3.12+，不需要 MoonBit 或第三方 Python 包。
+从 [v0.3.1 发布页](https://github.com/STW135-2026/moonpv/releases/tag/v0.3.1)下载对应系统的完整压缩包并解压。Windows 为 x86_64，Linux 版在 Ubuntu 24.04 x86_64 验证。模拟演示需要 Python 3.12+，不需要 MoonBit 或第三方 Python 包。
 
 在解压目录运行：
 

@@ -28,13 +28,13 @@ MoonPV 是用 MoonBit 编写的 SunSpec Modbus TCP 读取库和命令行工具�
 
 ## 下载试用
 
-[下载 v0.3.0](https://github.com/STW135-2026/moonpv/releases/tag/v0.3.0)，完整解压后运行 `bin/moonpv --help`（Windows 为 `bin\moonpv.exe`）。直接读取设备无需安装 MoonBit 或 Python；随包的模拟演示需要 Python 3.12+，运行 `python tools/demo.py` 即可。
+[下载 v0.3.1](https://github.com/STW135-2026/moonpv/releases/tag/v0.3.1)，完整解压后运行 `bin/moonpv --help`（Windows 为 `bin\moonpv.exe`）。直接读取设备无需安装 MoonBit 或 Python；随包的模拟演示需要 Python 3.12+，运行 `python tools/demo.py` 即可。
 
 演示会核对模型发现、读数、未累计电量及 API 示例，成功后显示 `PASS`。[MVP 验收步骤](docs/MVP.zh-CN.md)集中列出了用法、预期结果和验证入口。Windows 包为 x86_64；Linux 包在 Ubuntu 24.04 x86_64 构建和测试，尚未验证其他发行版。
 
 ## 从源码运行
 
-工具链固定为 `moonc v0.10.21+06da1ed44`，依赖 `moonbitlang/async@0.22.9`。本机演示和集成测试需要 Python 3.12+，不需要额外 Python 包；参考客户端对照测试另行安装依赖。
+工具链固定为 `moonc v1.0.0-rc1+3c0520448`，依赖 `moonbitlang/async@0.22.11`。本机演示和集成测试需要 Python 3.12+，不需要额外 Python 包；参考客户端对照测试另行安装依赖。
 
 以下安装器从官方地址下载固定版本并核对 SHA-256，只写指定的空目录，不修改已有 MoonBit 安装。
 
@@ -89,6 +89,8 @@ JSON 的 `schema_version` 为 1。每个快照包含 `model_id`、模型头 `add
 `raw` 和 `scale_factor` 是数值或 `null`，`value` 是精确十进制字符串或 `null`。状态为 `ok`、`not_implemented`、`scale_unavailable` 或 `not_accumulated`。SunSpec `acc32` 的零表示“尚未累计”，不当作有效的零电量；`4294967295` 是有效累计值。非法缩放因子会使命令失败。累计电量不是区间用电量，使用方还需处理采样间隔、计数器复位和安装方向。
 
 ## 作为 MoonBit 库使用
+
+源码包名为 `STW135-2026/moonpv`，版本为 `0.3.1`，目标后端为 native。可在仓库根目录运行 `python tools/check_module.py`：它把待发布的源码包解压到独立目录，编译一个引用此库的 MoonBit 程序，并核对输出 `230.1`。用 `moon view STW135-2026/moonpv@0.3.1` 可以查询这个版本的公开发布状态。
 
 可执行示例见 [examples/sunspec_inverter/main.mbt](examples/sunspec_inverter/main.mbt)，在 async 上下文中依次调用：
 
