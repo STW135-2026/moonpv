@@ -8,7 +8,7 @@ CI 在 Windows 和 Linux 上安装固定的 `moonc v1.0.0-rc1+3c0520448`，报�
 
 - [工作流](../.github/workflows/ci.yml)执行格式和接口检查、严格编译检查、21 项 MoonBit 测试、release 构建、16 组模拟设备集成测试、2 组参考客户端对照及解包验证。
 - [最小示例](../examples/sunspec_inverter/main.mbt)与[离线验收步骤](MVP.zh-CN.md)可在没有设备时复现。测试数据为合成值，实机验证尚待完成。
-- 从仓库根目录运行 `python tools/check_module.py` 可验证本地源码包；`python tools/check_module.py --registry` 则在独立项目中验证从 Mooncakes 获取的模块。
+- 北京时间 11 月 30 日 10:38，[Mooncakes 收录了 0.3.1](https://mooncakes.io/api/v0/manifest/STW135-2026/moonpv@0.3.1)，平台构建成功。运行 `python tools/check_module.py --registry` 已验证独立项目可以从公开仓库安装该版本并输出 `230.1`。本地源码包可用 `python tools/check_module.py` 单独验证。
 - [项目许可证](../LICENSE)为 Apache-2.0。SunSpec 官方模型的[来源与授权](../tests/fixtures/sunspec/README.md)随源码包提供，原生程序的第三方许可随预编译包提供。
 
 ## 0.2.0 本机复核

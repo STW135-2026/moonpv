@@ -90,7 +90,9 @@ JSON 的 `schema_version` 为 1。每个快照包含 `model_id`、模型头 `add
 
 ## 作为 MoonBit 库使用
 
-源码包名为 `STW135-2026/moonpv`，版本为 `0.3.1`，目标后端为 native。可在仓库根目录运行 `python tools/check_module.py`：它把待发布的源码包解压到独立目录，编译一个引用此库的 MoonBit 程序，并核对输出 `230.1`。用 `moon view STW135-2026/moonpv@0.3.1` 可以查询这个版本的公开发布状态。
+MoonPV 已发布到 [Mooncakes](https://mooncakes.io/docs/STW135-2026/moonpv)。在使用 native 后端的项目中，将 `"STW135-2026/moonpv@0.3.1"` 加入 `moon.mod` 的 `import` 列表，再在调用方的 `moon.pkg` 中导入 `"STW135-2026/moonpv" @moonpv`。
+
+要验证公开包，可在本仓库根目录运行 `python tools/check_module.py --registry`。它会创建独立项目，从 Mooncakes 安装指定版本，调用库函数将原始读数 `2301` 按比例因子 `-1` 换算为 `230.1`。
 
 可执行示例见 [examples/sunspec_inverter/main.mbt](examples/sunspec_inverter/main.mbt)，在 async 上下文中依次调用：
 
